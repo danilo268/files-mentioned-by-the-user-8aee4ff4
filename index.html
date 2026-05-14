@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACAF - Aplicativo Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <h1>ACAF</h1>
+          <p>Aplicativo Fitness Profissional</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <button class="nav-btn active" data-section="dashboard">
+          <span>⌂</span> Dashboard
+        </button>
+        <button class="nav-btn" data-section="treinos">
+          <span>◉</span> Treinos
+        </button>
+        <button class="nav-btn" data-section="evolucao">
+          <span>↗</span> Evolução
+        </button>
+        <button class="nav-btn" data-section="metas">
+          <span>◎</span> Metas
+        </button>
+        <button class="nav-btn" data-section="perfil">
+          <span>◌</span> Perfil
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span>Plano atual</span>
+        <strong id="planoSidebar">Sem ficha</strong>
+        <small>Gere sua ficha para ativar o acompanhamento.</small>
+      </div>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">ACAF</span>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="top-actions">
+          <button class="ghost" id="btnLimpar">Limpar dados</button>
+          <button class="primary" id="btnAtualizarFicha">
+            Atualizar ficha
+          </button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="screen active-screen">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="badge">Plano visual com vídeos reais</span>
+            <h3>Treino com cara de plataforma profissional</h3>
+            <p>
+              Monte a ficha, veja metas, acompanhe evolução e abra vídeos
+              demonstrativos de cada treino com orientações claras de execução.
+            </p>
+            <div class="hero-actions">
+              <button class="primary" data-section="treinos">
+                Ver treinos
+              </button>
+              <button class="ghost" id="btnMontarFicha">Montar ficha</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <img
+              src="./assets/img/forca.jpg"
+              alt="Atleta treinando em academia profissional"
+            />
+            <div class="hero-stats">
+              <div>
+                <strong id="heroTempo">45 min</strong><span>tempo médio</span>
+              </div>
+              <div>
+                <strong id="heroCalorias">--</strong><span>kcal alvo</span>
+              </div>
+              <div>
+                <strong id="heroNivel">iniciante</strong><span>nível</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="form-card" id="perfil">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Perfil do atleta</span>
+              <h3>Monte sua ficha</h3>
+            </div>
+            <span class="mini-info">Dados salvos no navegador</span>
+          </div>
+
+          <div class="form-grid">
+            <label
+              >Nome
+              <input id="nome" type="text" placeholder="Ex: Danilo" />
+            </label>
+            <label
+              >Idade
+              <input
+                id="idade"
+                type="text"
+                inputmode="numeric"
+                placeholder="Ex: 18"
+              />
+            </label>
+            <label
+              >Peso
+              <input
+                id="peso"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ex: 75"
+              />
+            </label>
+            <label
+              >Altura
+              <input
+                id="altura"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ex: 1.75"
+              />
+            </label>
+            <label
+              >Objetivo
+              <select id="objetivo">
+                <option value="emagrecer">Emagrecer</option>
+                <option value="definir">Definir corpo</option>
+                <option value="ganhar">Ganhar massa</option>
+                <option value="resistencia">Resistência</option>
+              </select>
+            </label>
+            <label
+              >Nível
+              <select id="nivel">
+                <option value="iniciante">Iniciante</option>
+                <option value="intermediario">Intermediário</option>
+                <option value="avancado">Avançado</option>
+              </select>
+            </label>
+            <button class="primary big" id="btnGerar">Gerar ficha</button>
+          </div>
+        </section>
+
+        <div class="cards">
+          <article class="metric">
+            <span>Peso atual</span><strong id="mPeso">-- kg</strong
+            ><small id="mPesoMsg">Aguardando ficha</small>
+          </article>
+          <article class="metric">
+            <span>IMC</span><strong id="mImc">--</strong
+            ><small id="mImcMsg">Classificação</small>
+          </article>
+          <article class="metric">
+            <span>Água diária</span><strong id="mAgua">-- L</strong
+            ><small>Peso x 0,035 L</small>
+          </article>
+          <article class="metric">
+            <span>Proteína</span><strong id="mProteina">-- g</strong
+            ><small>Peso x 2 g</small>
+          </article>
+          <article class="metric">
+            <span>Manutenção</span><strong id="mCalorias">-- kcal</strong
+            ><small>Peso x 32</small>
+          </article>
+        </div>
+
+        <section class="result-card">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Resumo inteligente</span>
+              <h3 id="resultadoTitulo">
+                Preencha os dados para gerar sua ficha.
+              </h3>
+            </div>
+          </div>
+          <p id="resultadoTexto">
+            Depois de gerar, o aplicativo mostra treinos, dieta base, evolução e
+            metas conforme seu objetivo.
+          </p>
+          <div id="recomendacoes" class="recommendations"></div>
+        </section>
+      </section>
+
+      <section id="treinos" class="screen">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Biblioteca premium</span>
+            <h3>Treinos com vídeo demonstrativo</h3>
+          </div>
+          <button class="ghost" id="btnSemana">Ver semana completa</button>
+        </div>
+
+        <div class="category-grid">
+          <article
+            class="category"
+            style="--bg: url(&quot;./assets/img/forca.jpg&quot;)"
+          >
+            <span>Força</span><strong>Hipertrofia e carga</strong>
+          </article>
+          <article
+            class="category"
+            style="--bg: url(&quot;./assets/img/cardio.jpg&quot;)"
+          >
+            <span>Cardio</span><strong>Condicionamento</strong>
+          </article>
+          <article
+            class="category"
+            style="--bg: url(&quot;./assets/img/hiit.jpg&quot;)"
+          >
+            <span>HIIT</span><strong>Alta intensidade</strong>
+          </article>
+          <article
+            class="category"
+            style="--bg: url(&quot;./assets/img/yoga.jpg&quot;)"
+          >
+            <span>Mobilidade</span><strong>Recuperação ativa</strong>
+          </article>
+        </div>
+
+        <div class="library-toolbar">
+          <div>
+            <span class="eyebrow">Protocolo da semana</span>
+            <h3 class="sub-title">Plano ACAF profissional</h3>
+          </div>
+          <div class="toolbar-pills">
+            <button class="pill active" data-filter="todos">Todos</button>
+            <button class="pill" data-filter="forca">Força</button>
+            <button class="pill" data-filter="cardio">Cardio</button>
+          </div>
+        </div>
+
+        <div class="workout-list" id="listaTreinos"></div>
+      </section>
+
+      <section id="evolucao" class="screen">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Evolução corporal</span>
+            <h3>Controle de progresso</h3>
+          </div>
+        </div>
+
+        <div class="progress-layout">
+          <div class="chart-card">
+            <h4>Evolução da semana</h4>
+            <div class="chart-bars" id="grafico"></div>
+          </div>
+          <div class="result-card compact">
+            <h4>O que melhorou</h4>
+            <ul id="melhorias">
+              <li>Gere sua ficha para receber uma análise.</li>
+            </ul>
+            <h4>O que pode melhorar</h4>
+            <ul id="pontosMelhorar">
+              <li>Complete seus dados para ativar o plano.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="metas" class="screen">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Metas</span>
+            <h3>Objetivos do plano</h3>
+          </div>
+        </div>
+
+        <div class="goal-grid" id="metasGrid">
+          <article class="goal">
+            <strong>12</strong><span>dias ativos</span>
+            <div></div>
+          </article>
+          <article class="goal">
+            <strong>840</strong><span>déficit kcal</span>
+            <div></div>
+          </article>
+          <article class="goal">
+            <strong>5</strong><span>treinos semanais</span>
+            <div></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="mobile-nav">
+      <button class="nav-btn active" data-section="dashboard">
+        ⌂<span>Home</span>
+      </button>
+      <button class="nav-btn" data-section="treinos">
+        ◉<span>Treinos</span>
+      </button>
+      <button class="nav-btn" data-section="evolucao">
+        ↗<span>Status</span>
+      </button>
+      <button class="nav-btn" data-section="perfil">
+        ◌<span>Perfil</span>
+      </button>
+    </div>
+
+    <div class="modal" id="modalVideo" aria-hidden="true">
+      <div class="modal-box">
+        <button class="close" id="fecharModal" aria-label="Fechar vídeo">
+          ×
+        </button>
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow" id="modalGrupo">Execução guiada</span>
+            <h3 id="modalTitulo">Treino</h3>
+          </div>
+          <span class="modal-level" id="modalNivel">Intermediário</span>
+        </div>
+        <video
+          id="videoPlayer"
+          controls
+          muted
+          loop
+          playsinline
+          poster="./assets/img/forca.jpg"
+        ></video>
+        <div class="modal-content">
+          <p id="modalDescricao"></p>
+          <p class="video-credit" id="modalCredito"></p>
+          <div class="coach-grid">
+            <article>
+              <strong>Como executar</strong>
+              <ul id="modalExecucao"></ul>
+            </article>
+            <article>
+              <strong>Dicas do professor</strong>
+              <ul id="modalDicas"></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
